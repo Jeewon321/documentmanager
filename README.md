@@ -1,3 +1,3 @@
 # documentmanager
-This is a frontend-based document manager featuring a structured layout with a navigation bar, sidebar, and workspace.
-The project focuses on simplicity, modular thinking, and iterative development, combining AI-assisted coding with manual system design and documentation.
+This is a web based DMS Codeveloped with Ai. IT contains documentation, bugreports, the codebase and some tickets, which arent closed yet. 
+note: This web application is not tested.
