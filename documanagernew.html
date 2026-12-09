@@ -18,7 +18,7 @@
             <button id="data-page">home</button>
             <button id="data-page">about</button>
             <button id="data-page">faq&support</button>
-            <button id="data-page">contact</button>
+            <button id="registerNavBtn">register</button>
             <button id="data-page">login</button>
         </div>
                 
@@ -34,32 +34,51 @@
     </nav>
 
     <!--Das ist die Struktur für die sidebar--> 
-    <div class="container" style="display: flex; border: 2px solid red;">
-    <div id="sidebar" style="width: 200px; background: lightblue; border: 2px solid blue;">
+    <div class="container" style="display: flex; border: 2px solid rgb(238, 237, 237);">
+    <div id="sidebar" style="width: 200px; background: rgb(241, 243, 244); border: 2px solid rgb(237, 237, 244);">
         TEST SIDEBAR
+        
     </div>
-    <div id="workspace" style="flex: 1; background: lightgreen; border: 2px solid green;">
-        TEST WORKSPACE
-    </div>
+    <div id="workspace"</div>
 </div>   
          <!-- Ende sidebar -->
 
         <!--Lokales Workspace-->
         <main class="workspace" id="workspace">
             <h3>Workspace</h3>
-            <button id="notificationBtn">Notification</button>
-            <button>Messenger</button>
-            <button>Support</button>
-            <button>Teammanagement</button>
+            <p>Welcome, what do you want to manage today</p>
+            <li id="notificationBtn">WorkMemory</li>
+            <li>Messenger</li>
+            <li>Tools</li>
+            <li>Teammanagement</li>
         </main>
     </div>
+
+
 
     <!--modal für loginpage-->
    <div id="login" class="modal">
     <div class="modal-content">
-        <input type="text" id="username" placeholder="username">
+        <span id="close" class="close">&times;</span>
+        <!--modal änderung statt username jetzt email-->
+        <input type="text" id="email" placeholder="email">
         <input type="password" id="password" placeholder="password">
         <button id="submitlogin"> login</button>
+    </div>
+</div>
+
+    <!--Registermodal-->
+    <div id="registerModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span id="closeRegister" class="close">&times;</span>
+            <h1>Register</h1>
+            <input type="text" placeholder id="regName" placeholder="Name"/>
+            <input type="email" id="regEmail" placeholder="Email"/>
+            <input type="Password" id="regPassword" placeholder="Password"/>
+            <button id="doRegister">>Register</button>
+        
+        
+
     </div>
 </div>
 
@@ -78,5 +97,12 @@
 
   <!--Import für das funktionale Script-->  
   <script src="documanagernewjavascriptassets.js"></script>
+
+  <footer>
+    <p>
+        This is the footer of the Document Manager application. &copy; 2026 My Documentmanager. All rights reserved.
+
+    </p>
+  </footer>
 </body>
 </html>

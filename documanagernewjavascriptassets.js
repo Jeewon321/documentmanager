@@ -1,4 +1,6 @@
 console.log('SCRIPT START');
+console.log("JS Läuft ")
+alert ("Js läuft")
 
 // =========================
 // 1. DOM ELEMENTS
@@ -17,8 +19,7 @@ const closeBtn = document.querySelector('#notificationModal .close');
 // 2. STATE
 // =========================
 let projects = [
-  { id: 1, name: "project1", content: "Content for project1" },
-  { id: 2, name: "project2", content: "Content for project2" }
+  { id: 1, name: "project1", content: "Content for project1" }
 ];
 
 let notificationHistory = JSON.parse(localStorage.getItem('notificationHistory')) || [];
@@ -38,6 +39,7 @@ function updateHistoryDisplay() {
     .join('');
 }
 
+// Memory function to add events to the notification history
 function addToHistory(event) {
   const timestamp = new Date().toLocaleTimeString();
   notificationHistory.push(`${timestamp}: ${event}`);
@@ -77,7 +79,6 @@ function renderSidebar() {
           <div class="module" data-key="personnel">
             Personnel
             <div class="subbranch" data-key="personnel1">Personnel 1</div>
-            <div class="subbranch" data-key="personnel2">Personnel 2</div>
           </div>`;
   sidebar.innerHTML = html;
 }
@@ -112,7 +113,6 @@ if (workspace) {
         const contentMap = {
           document1: '<h3>Document 1</h3><p>Content for Document 1</p>',
           personnel1: '<h3>Personnel 1</h3><p>Content for Personnel 1</p>',
-          personnel2: '<h3>Personnel 2</h3><p>Content for Personnel 2</p>',
         };
         renderWorkspace(contentMap[key] || '<p>Not found</p>');
       }
@@ -123,21 +123,49 @@ if (workspace) {
 // =========================
 // 7. NAV BUTTONS
 // =========================
-const navButtons = document.querySelectorAll('.nav-buttons button');
-navButtons.forEach(btn => {
-  if (btn.textContent.toLowerCase() === 'login') return;
-  
-  btn.addEventListener('click', () => {
-    const key = btn.textContent.toLowerCase().replace('&', '').replace(' ', '');
-    const content = {
-      home: '<h3>Home</h3><p>Welcome to Documentmanager</p>',
-      about: '<h3>About</h3><p>About this Documentmanager</p>',
-      faqsupport: '<h3>FAQ & Support</h3><p>Help section</p>',
-      contact: '<h3>Contact</h3><p>Email: support@documanager.com</p>'
-    };
-    renderWorkspace(content[key] || '<p>Page not found</p>');
+
+const navButtons = document.querySelectorAll('.navbar button');
+
+const registerModal = document.getElementById('registerModal');
+
+const registerNavBtn = document.getElementById('registerNavBtn');
+  if (registerNavBtn) {
+    registerNavBtn.addEventListener('click', () => {
+      if (registerModal) 
+        registerModal.style.display = 'flex'
+    });
+  }
+
+  navButtons.forEach(btn =>{
+    btn. addEventListener('click', () => {
+      const key = btn.textContent.toLowerCase().replace('&','');
+
+      if (key === 'login' || key === 'register'){
+        return;
+      }
+
+  //close Modale
+  document-querySelectorAll('-close-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      btn.clossest('.modal').style.display = "flex"
+    });
   });
-});
+
+   
+
+  const content = {
+    home:'<h3>Home</h3><p>Welcome to MyDocumanager</p>',
+    about: '<h3>About</h3><p>About this documanager</p>',
+    'faq&support': '<h3>FAQ&Support</h3><p>Help section</p>'
+  }
+
+  renderWorkspace(content[key]||'<p>Page not found</p>');
+   });
+  });
+
+  
+  
+
 
 // =========================
 // 8. LOGIN MODAL
@@ -154,14 +182,17 @@ if (submitLoginBtn) {
     const email = document.getElementById('email').value;
     const password = document.getElementById('password').value;
     
+    //prüfen der email und des passwortes
     const response = await fetch('http://localhost:3000/api/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email, password })
     });
-    
+
+    //datentranfer
     const data = await response.json();
     
+    // login credential success
     if (data.success) {
       localStorage.setItem('token', data.token);
       localStorage.setItem('loggedIn', 'true');
@@ -229,3 +260,46 @@ if (notificationBtn && notificationModal && statusText && closeBtn) {
 // =========================
 renderSidebar();
 updateHistoryDisplay();
+
+
+
+//Registermodal
+
+
+const registerBtn = document.getElementById("registerBtn");
+
+// schliessen des registers 
+const cloeRegister = document.getElementById("closeRegister");
+
+cloeRegister.addEventListener('click',function(){
+  registerModal.style.display = "none" 
+});
+
+
+const doRegister = document.getElementById("doRegister");
+
+if (registerBtn&&registerModal) {
+  registerBtn.addEventListener("click",function(){
+    registerModal.style.display = "block"; 
+  });
+}
+
+
+
+window.addEventListener("click",function(event) {
+  if (event.target === registerModal) {
+    registerModal.style.display = "none";
+  }
+});
+
+if(doRegister&&registerModal) {
+  doRegister.addEventListener("click", function(){
+    const name = 
+    document.getElementById("regName").value;
+    alert("Welcome"+name+"!");
+
+    registerModal.style.display = "none";
+
+  });
+
+  }
