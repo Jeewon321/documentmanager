@@ -303,3 +303,17 @@ if(doRegister&&registerModal) {
   });
 
   }
+
+  // reset password
+
+  document.getElementById('showReset').onclick <= function (e) {
+    e.preventDefault()
+
+
+  document.getElementById('showModal').style.display = "block"; 
+
+  };
+
+  document.getElementById('closeModal').oneclick = function() {
+    documentgetElementById('resetModal').style.display = "none";
+  };

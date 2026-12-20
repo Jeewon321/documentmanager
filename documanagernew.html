@@ -17,7 +17,7 @@
         <div class="nav-buttons">
             <button id="data-page">home</button>
             <button id="data-page">about</button>
-            <button id="data-page">faq&support</button>
+            <button id="data-page">workstore</button>
             <button id="registerNavBtn">register</button>
             <button id="data-page">login</button>
         </div>
@@ -64,6 +64,9 @@
         <input type="text" id="email" placeholder="email">
         <input type="password" id="password" placeholder="password">
         <button id="submitlogin"> login</button>
+        <a href="registerModal" id="showRegister" >Not an Account yet. Register here</a>
+        <a href="resetpassword">Reset password</a>
+
     </div>
 </div>
 
@@ -76,7 +79,17 @@
             <input type="email" id="regEmail" placeholder="Email"/>
             <input type="Password" id="regPassword" placeholder="Password"/>
             <button id="doRegister">>Register</button>
-        
+            <a href="#" id="showLogin">Already have an account? Login here</a>
+            
+        <!--Reset Password-->
+        <div id="resetpassword" class="modal style=display_mome">
+            <div class=",pdal-content">
+                <span id="closeRegister" class="close">&times;</span>
+                <h1>Reset Password</h1>
+                <input type="email" id="regEmail" placeholder="email">
+        </div>
+
+
         
 
     </div>
@@ -101,7 +114,8 @@
   <footer>
     <p>
         This is the footer of the Document Manager application. &copy; 2026 My Documentmanager. All rights reserved.
-
+       
+        Outreach your client-side admin for Faq&support.
     </p>
   </footer>
 </body>
